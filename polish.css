@@ -1,0 +1,49 @@
+/* Final visual polish: less spectacle, more atmosphere. */
+:root { --ease-luxe: cubic-bezier(.16, 1, .3, 1); }
+html { scroll-padding-top: 2rem; }
+body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+button:focus-visible, a:focus-visible, .memory:focus-visible, .star:focus-visible { outline: 2px solid #b97876; outline-offset: 5px; }
+
+/* Hero light is layered like a softly lit photograph. */
+.hero::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(112deg, rgba(255,237,208,.35), transparent 27% 67%, rgba(243,184,170,.22)), radial-gradient(ellipse at 77% 14%, rgba(255,249,216,.75), transparent 27%); mix-blend-mode: soft-light; animation: rayDrift 16s var(--ease-luxe) infinite alternate; }
+.hero::after { background: radial-gradient(ellipse at 64% 42%, transparent 18%, rgba(44,24,24,.18) 88%), linear-gradient(90deg, rgba(42,19,20,.17), transparent 54%); }
+.hero-grid { padding-bottom: 96px; }
+.hero-photo-wrap { box-shadow: 0 36px 100px rgba(88,49,45,.2), 0 3px 14px rgba(255,255,255,.7) inset; transition: transform 1s var(--ease-luxe), box-shadow 1s var(--ease-luxe); }
+.hero-photo-wrap:hover { box-shadow: 0 42px 118px rgba(88,49,45,.25), 0 3px 14px rgba(255,255,255,.7) inset; }
+.hero-forever { letter-spacing: .01em; }
+.begin-button { position: relative; overflow: hidden; transition: transform .6s var(--ease-luxe), box-shadow .6s var(--ease-luxe), background .6s var(--ease-luxe); }
+.begin-button::after { content: ''; position: absolute; width: 36px; height: 180%; top: -42%; left: -25%; transform: rotate(22deg); background: rgba(255,255,255,.48); filter: blur(4px); transition: left .8s var(--ease-luxe); }
+.begin-button:hover::after { left: 120%; }.begin-button:hover { transform: translateY(-3px); }
+
+.section-pad { padding-top: clamp(100px, 11vw, 170px); padding-bottom: clamp(100px, 11vw, 170px); }
+.intro-copy, .portrait-copy p:not(.eyebrow), .promise>p:not(.eyebrow) { font-size: .93rem; line-height: 1.95; }
+h2 { text-wrap: balance; }
+
+/* Magazine imagery has restrained depth, and captions feel like glass, not overlays. */
+.editorial-grid { gap: clamp(15px, 2vw, 26px); }
+.memory { border-radius: 2px; box-shadow: 0 18px 42px rgba(80,51,44,.08); transform: translateZ(0); }
+.memory::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(120deg, rgba(255,255,255,.28), transparent 26% 64%, rgba(24,12,12,.1)); opacity: .45; transition: opacity .8s var(--ease-luxe); }
+.memory:hover::before { opacity: .8; }.memory:hover img { transform: scale(1.045); filter: saturate(1.04) contrast(1.015); }
+.memory figcaption { z-index: 2; padding: 34px 18px 15px; backdrop-filter: blur(1.5px); transition: padding .7s var(--ease-luxe), background .7s var(--ease-luxe); }
+.memory:hover figcaption { padding-bottom: 19px; background: linear-gradient(transparent, rgba(39,24,23,.7)); }
+.lightbox[open] { animation: lightboxIn .45s var(--ease-luxe) both; }.lightbox img { box-shadow: 0 18px 70px rgba(0,0,0,.45); }
+
+/* The timeline is a continuous luminous thread rather than a hard divider. */
+.timeline-line { width: 2px; background: linear-gradient(transparent, #eadbd7 8%, #eadbd7 92%, transparent); }
+.timeline-line i { border-radius: 999px; box-shadow: 0 0 18px rgba(205,124,131,.65); }
+.timeline-card { transition: transform .65s var(--ease-luxe), box-shadow .65s var(--ease-luxe); }
+.timeline-card:hover { transform: translateY(-5px); box-shadow: 0 22px 52px rgba(111,73,65,.12); }.timeline-card:after { transition: transform .5s var(--ease-luxe), box-shadow .5s var(--ease-luxe); }.timeline-card:hover:after { transform: scale(1.2); box-shadow: 0 0 0 5px #edc8c8, 0 0 25px #d18b8d; }
+
+.glass-card { background: linear-gradient(135deg, rgba(255,255,255,.66), rgba(255,255,255,.22)); box-shadow: 0 24px 65px rgba(126,79,76,.12), inset 0 1px rgba(255,255,255,.85); }
+.love-counter strong { font-variant-numeric: tabular-nums; transition: color .4s ease; }
+.flip-card { filter: drop-shadow(0 18px 20px rgba(136,92,87,.08)); }.flip-inner { transition-duration: 1s; }.flip-face::after { content: ''; position: absolute; inset: 1px; border-radius: 14px; background: linear-gradient(120deg, rgba(255,255,255,.54), transparent 32%); pointer-events:none; }.flip-back { background: linear-gradient(135deg, #fdf4f2, #f3deda); font-family: var(--serif); box-shadow: 0 20px 55px rgba(136,92,87,.18); }
+
+/* Paper, sky, and ending are slowed down so they land emotionally. */
+.letter-paper { background: repeating-linear-gradient(0deg, rgba(132,100,73,.035) 0 1px, transparent 1px 4px), linear-gradient(90deg, rgba(247,239,225,.42), #fffdf9 12%, #fffdf9 88%, rgba(247,239,225,.42)); box-shadow: 0 30px 85px rgba(89,65,49,.18), inset 0 0 45px rgba(211,181,147,.07); }
+.letter-paper p { opacity: .82; }.stars .star { animation: starTwinkle 2.6s ease-in-out infinite; }.stars .star:nth-child(2n) { animation-delay: -1.2s; }.stars .star:nth-child(3n) { animation-duration: 3.7s; }.heart-constellation.visible { transition-duration: 3.2s; }.finale::after { animation: finaleAurora 13s var(--ease-luxe) infinite alternate; }.finale-rain i { text-shadow: 0 0 10px rgba(255,215,148,.65); }
+@keyframes rayDrift { from { transform: translate3d(-2%,0,0) scale(1); } to { transform: translate3d(3%,1%,0) scale(1.08); } }
+@keyframes lightboxIn { from { opacity: 0; transform: translateY(12px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes starTwinkle { 0%,100% { opacity:.54; transform:scale(.88); } 50% { opacity:1; transform:scale(1.12); } }
+@keyframes finaleAurora { to { transform: translate3d(9%,-10%,0) scale(1.16); background:#5b2e50; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+@media (max-width:760px) { .section-pad { padding-top: 92px; padding-bottom: 92px; }.hero-grid { padding-bottom: 105px; }.timeline-card { padding: 23px 21px; }.memory figcaption { padding: 28px 13px 12px; }.love-counter strong { font-size: clamp(1.45rem,7vw,2.1rem); }.lightbox { padding: 44px 12px 12px; }.lightbox-close { right: 9px; top: 2px; } }
